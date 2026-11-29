@@ -290,6 +290,22 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
 .empty-state { background: var(--white); padding: 48px; text-align: center; font-size: 16px; color: var(--ink-2); }
 
 /* ---------- Project page ---------- */
+/* Main photo fills the first screen below the sticky header (about 92px tall) */
+.project-hero {
+  position: relative; display: flex; align-items: flex-end;
+  height: calc(100vh - 92px); height: calc(100svh - 92px);
+  min-height: 420px; max-height: 980px;
+  background: var(--navy-2); color: var(--limestone); overflow: hidden;
+}
+.project-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project-hero__overlay {
+  position: relative; width: 100%;
+  padding: 120px var(--gutter) clamp(28px, 4vw, 56px);
+  background: linear-gradient(to top, rgba(14, 27, 44, 0.82) 0%, rgba(14, 27, 44, 0.45) 55%, rgba(14, 27, 44, 0) 100%);
+}
+.project-hero .h1 { color: var(--limestone); margin: 0; text-shadow: 0 1px 12px rgba(14, 27, 44, 0.35); }
+.project-hero .card__loc { color: var(--brass); }
+.project-hero__status { border: 1px solid var(--limestone); padding: 5px 10px; color: var(--limestone); }
 .breadcrumb { font-size: 13px; color: var(--slate); }
 .breadcrumb a { color: var(--slate); }
 .facts-box { flex: 1 1 300px; background: var(--navy); color: var(--limestone); padding: 32px; display: flex; flex-direction: column; }

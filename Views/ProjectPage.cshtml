@@ -27,23 +27,27 @@
     List<IPublishedContent> more = market is null ? [] : Umbraco.ProjectsIn(market).Where(project => project.Key != Model.Key).Take(3).ToList();
     var marketName = market?.MarketName().Split(',')[0];
 }
-<section style="padding:32px var(--gutter) 0">
-    <div class="container stack" style="gap:28px">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            @if (parent is not null) { <a href="@parent.Url()">@parent.Name</a> <text>/</text> }
-            @if (market is not null) { <a href="@market.Url()">@market.MarketName()</a> <text>/</text> }
-            <span aria-current="page" style="color:var(--navy)">@Model.Name</span>
-        </nav>
-        <div class="stack" style="gap:16px">
-            <div style="display:flex;gap:8px"><span class="tag tag--navy" style="font-size:12px;padding:7px 12px">@Site.ProjectType(Model.Value<string>("projectType"))</span><span class="tag tag--outline" style="font-size:12px">@Site.ProjectStatus(Model.Value<string>("projectStatus"))</span></div>
-            <h1 class="h1">@Model.Name</h1>
+@* The main photo fills the first screen under the header; the title sits on top of it and the breadcrumb moves below. *@
+<section class="project-hero" aria-labelledby="project-title">
+    @if (hero?.Url() is { Length: > 0 } heroUrl)
+    {
+        <img class="project-hero__img" src="@heroUrl" alt="@(Model.Value<string>("heroImageAltText") ?? Model.Name)" fetchpriority="high">
+    }
+    <div class="project-hero__overlay">
+        <div class="container stack" style="gap:16px">
+            <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag tag--light" style="font-size:12px;padding:7px 12px">@Site.ProjectType(Model.Value<string>("projectType"))</span><span class="tag project-hero__status" style="font-size:12px">@Site.ProjectStatus(Model.Value<string>("projectStatus"))</span></div>
+            <h1 class="h1" id="project-title">@Model.Name</h1>
             @if (location != "") { <span class="card__loc" style="font-size:14px">@location</span> }
         </div>
-        @BlockHelpers.Photo(hero, "ratio-21-9", "Main project photo — landscape, high resolution", Model.Value<string>("heroImageAltText") ?? Model.Name)
     </div>
 </section>
 
-<section class="section" style="padding-top:48px">
+<section class="section" style="padding-top:32px">
+    <nav class="container breadcrumb" aria-label="Breadcrumb" style="margin-bottom:40px">
+        @if (parent is not null) { <a href="@parent.Url()">@parent.Name</a> <text>/</text> }
+        @if (market is not null) { <a href="@market.Url()">@market.MarketName()</a> <text>/</text> }
+        <span aria-current="page" style="color:var(--navy)">@Model.Name</span>
+    </nav>
     <div class="container split" style="align-items:flex-start">
         <div class="stack" style="gap:22px;flex:999 1 520px">
             <h2 class="h2" style="font-size:38px">About the project</h2>
