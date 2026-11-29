@@ -313,6 +313,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
 .facts-box__row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--navy-line); font-size: 15px; }
 .facts-box__row dt { color: var(--mist); }
 .facts-box__row dd { margin: 0; }
+/* "About the project" and the gallery share a background: one short gap between them instead of two full section paddings */
+.project-about + .project-gallery { padding-top: clamp(40px, 5vw, 64px); }
+.project-about:has(+ .project-gallery) { padding-bottom: 0; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
 .gallery .is-zoomable { cursor: zoom-in; overflow: hidden; }
 .gallery .is-zoomable .ph__img { transition: transform 0.4s ease; }

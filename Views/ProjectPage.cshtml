@@ -39,7 +39,7 @@
     </div>
 </section>
 
-<section class="section" style="padding-top:32px">
+<section class="section project-about" style="padding-top:32px">
     <nav class="container breadcrumb" aria-label="Breadcrumb" style="margin-bottom:40px">
         @if (parent is not null) { <a href="@parent.Url()">@parent.Name</a> <text>/</text> }
         @if (market is not null) { <a href="@market.Url()">@market.MarketName()</a> <text>/</text> }
@@ -79,7 +79,7 @@
     </section>
 }
 
-<section class="section">
+<section class="section project-gallery">
     <div class="container stack gap-32">
         <span class="eyebrow">Gallery</span>
         <div class="gallery">
