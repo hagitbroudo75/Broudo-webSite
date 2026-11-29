@@ -12,17 +12,14 @@
     var gallery = Model.Value<IEnumerable<IPublishedContent>>("gallery")?.ToList() ?? [];
     var updates = Model.Value<BlockListModel>("updates")?.Select(item => item.Content).ToList() ?? [];
     var areaMap = Model.Value<IPublishedContent>("areaMapImage");
-    var duration = Model.Value<int?>("durationMonths");
     var bathrooms = Model.Value<decimal?>("bathrooms");
     string Number(int? value, string suffix = "") => value is > 0 ? value.Value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + suffix : "—";
     var facts = new List<(string Label, string Value)>
     {
         ("Living area", Number(Model.Value<int?>("livingArea"), " sq ft")),
         ("Bedrooms / baths", Number(Model.Value<int?>("bedrooms")) + " / " + (bathrooms is > 0 ? bathrooms.Value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) : "—")),
-        ("Lot size", Number(Model.Value<int?>("lotSize"), " sq ft")),
-        ("Started", Site.MonthYear(Model.Value<DateTime?>("startDate"))),
-        ("Completed", Site.MonthYear(Model.Value<DateTime?>("completionDate"))),
-        ("Duration", duration is > 0 ? duration + (duration == 1 ? " month" : " months") : "—"),
+        ("Lot size", Model.Value<decimal?>("lotSize") is > 0 and var lot ? lot.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + (lot == 1 ? " acre" : " acres") : "—"),
+        ("Style", Model.Value<string>("style") is { Length: > 0 } style ? style : "—"),
     };
     List<IPublishedContent> more = market is null ? [] : Umbraco.ProjectsIn(market).Where(project => project.Key != Model.Key).Take(3).ToList();
     var marketName = market?.MarketName().Split(',')[0];
