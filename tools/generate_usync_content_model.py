@@ -59,8 +59,9 @@ def number(alias, name, tab="content"):
     return field(alias, name, "number", tab)
 
 
-def decimal(alias, name, tab="content"):
-    return field(alias, name, "decimal", tab)
+def decimal(alias, name, tab="content", step="0.5"):
+    # step: the smallest change the backoffice accepts (0.5 for bathrooms, 0.01 for two decimal places)
+    return field(alias, name, "decimal", tab, step)
 
 
 def image(alias, name, tab="content"):
@@ -159,7 +160,7 @@ DOCUMENTS = {
         area("summary", "Summary (card and SEO)"), field("body", "About the project", "richtext"),
         image("heroImage", "Main image"), text("heroImageAltText", "Main image alt text"),
         number("livingArea", "Living area (sq ft)", "details"), number("bedrooms", "Bedrooms", "details"), decimal("bathrooms", "Bathrooms", "details"),
-        decimal("lotSize", "Lot size (acres)", "details"), text("style", "Style", "details"), number("year", "Year", "details"),
+        decimal("lotSize", "Lot size (acres)", "details", step="0.01"), text("style", "Style", "details"), number("year", "Year", "details"),
         image("beforeImage", "Before", "media"), image("afterImage", "After", "media"), field("gallery", "Gallery", "multiImage", "media"),
         image("areaMapImage", "Area map (general area only)", "media"),
         blocks("updates", "Progress updates", ["ProjectUpdateBlock"], "updates"),
@@ -236,7 +237,9 @@ def ensure_data_types():
         if editor == "dropdown":
             item["dataTypeKey"] = create_data_type(name, editor_alias, "Umb.PropertyEditorUi.Dropdown", {"items": item["options"], "multiple": False})
         elif editor == "decimal":
-            item["dataTypeKey"] = create_data_type(f"{PREFIX} - Decimal", editor_alias, "Umb.PropertyEditorUi.Decimal", {"step": "0.5"})
+            step = item["options"] or "0.5"
+            type_name = f"{PREFIX} - Decimal" if step == "0.5" else f"{PREFIX} - Decimal ({step})"
+            item["dataTypeKey"] = create_data_type(type_name, editor_alias, "Umb.PropertyEditorUi.Decimal", {"step": step})
         elif editor == "date":
             item["dataTypeKey"] = ET.parse(DATA_TYPES / "DatePicker.config").getroot().attrib["Key"]
         elif editor == "contentPicker":

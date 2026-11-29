@@ -1,5 +1,5 @@
-@* A project: main photo, story and details, before / after slider, gallery, optional results,
-   area map and more projects in the same market. Sections without content are left out. *@
+@* A project: main photo, story and details, before / after slider, gallery, optional results
+   and more projects in the same market. Sections without content are left out. *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     Layout = "Shared/_Layout.cshtml";
@@ -10,7 +10,6 @@
     var before = Model.Value<IPublishedContent>("beforeImage");
     var after = Model.Value<IPublishedContent>("afterImage");
     var gallery = Model.Value<IEnumerable<IPublishedContent>>("gallery")?.ToList() ?? [];
-    var areaMap = Model.Value<IPublishedContent>("areaMapImage");
     var bathrooms = Model.Value<decimal?>("bathrooms");
     string Number(int? value, string suffix = "") => value is > 0 ? value.Value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + suffix : "—";
     var facts = new List<(string Label, string Value)>
@@ -100,29 +99,18 @@
     </div>
 </section>
 
-<section class="section section--white">
-    <div class="container split" style="align-items:flex-start">
-        <div class="stack gap-32" style="flex:1 1 420px;max-width:640px">
-            <span class="eyebrow">Neighborhood</span>
-            @if (areaMap is not null)
-            {
-                @BlockHelpers.Photo(areaMap, "ph--light ratio-4-3", null, "Neighborhood map")
-            }
-            else
-            {
-                <div class="ph ph--light ratio-4-3">Neighborhood map — general area only<span class="area-ring"></span></div>
-            }
-        </div>
-        @if (Model.Value<bool>("showResults"))
-        {
-            <div class="result-box" style="flex:0 1 360px">
+@if (Model.Value<bool>("showResults"))
+{
+    <section class="section section--white">
+        <div class="container">
+            <div class="result-box" style="max-width:360px">
                 <span class="result-box__label">RESULTS</span>
                 <span class="result-box__value">@(Model.Value<string>("resultValue"))</span>
                 @if (Model.Value<string>("resultNote") is { Length: > 0 } note) { <span class="muted" style="font-size:14px">@note</span> }
             </div>
-        }
-    </div>
-</section>
+        </div>
+    </section>
+}
 
 @if (more.Count > 0)
 {
