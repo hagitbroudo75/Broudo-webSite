@@ -105,5 +105,7 @@ public class DevelopmentContentSeederComposer : IComposer
     {
         builder.Services.AddTransient<DefaultContentSeeder>();
         builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, DevelopmentContentSeeder>();
+        // After the seeder, so the Projects and Markets pages exist
+        builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, ProjectImporter>();
     }
 }

@@ -14,6 +14,8 @@ COPY --from=build /app ./
 # Read at runtime from the content root: the content model (uSync) and the default content (first start only)
 COPY uSync ./uSync
 COPY Seeding/DefaultContent.json ./Seeding/DefaultContent.json
+# Projects from the shared Excel (tools/prepare_project_import.py), loaded at startup when changed
+COPY Seeding/Projects ./Seeding/Projects
 # DOTNET_gcServer=0: the workstation GC holds much less memory than the server GC
 ENV ASPNETCORE_ENVIRONMENT=Production \
     ASPNETCORE_HTTP_PORTS=10000 \
