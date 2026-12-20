@@ -18,13 +18,13 @@ namespace BroudoHoldings.Seeding;
 /// from the shared Excel (Seeding/Projects/projects.json and its images) into Umbraco: creates or updates a project
 /// page per row (matched by name) and uploads its images to Media/Projects/&lt;name&gt;. A project is changed only when
 /// its row or images changed since the last import, so edits in the backoffice stay until the Excel changes.
-/// Also unpublishes the prototype's sample projects ("[Project name …]"), once.
+/// Also moves the prototype's sample projects ("[Project name …]") to the recycle bin, once.
 /// </summary>
 public class ProjectImporter : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private const string Folder = "Seeding/Projects";
     private const string HashKey = "Broudo.ProjectImport.";
-    private const string SamplesKey = "Broudo.ProjectImport.SamplesUnpublished";
+    private const string SamplesKey = "Broudo.ProjectImport.SamplesRemoved";
 
     private readonly IHostEnvironment _environment;
     private readonly IConfiguration _configuration;
@@ -107,7 +107,7 @@ public class ProjectImporter : INotificationAsyncHandler<UmbracoApplicationStart
         var markets = marketsPage is null ? [] : Children(marketsPage.Id).ToList();
         var templateId = (await _templateService.GetAsync("ProjectPage"))?.Id;
 
-        UnpublishSamples(projectsPage);
+        RemoveSamples(projectsPage);
 
         foreach (var project in projects.Select(item => item!.AsObject()))
         {
@@ -258,17 +258,17 @@ public class ProjectImporter : INotificationAsyncHandler<UmbracoApplicationStart
 
     // ── Sample projects ───────────────────────────────────────────────────────
 
-    private void UnpublishSamples(IContent projectsPage)
+    private void RemoveSamples(IContent projectsPage)
     {
         if (_keyValueService.GetValue(SamplesKey) is not null)
         {
             return;
         }
 
-        foreach (var sample in Children(projectsPage.Id).Where(item => item.Name?.StartsWith("[Project name") == true && item.Published))
+        foreach (var sample in Children(projectsPage.Id).Where(item => item.Name?.StartsWith("[Project name") == true).ToList())
         {
-            _contentService.Unpublish(sample, "*");
-            _logger.LogInformation("Project import: unpublished the sample project {Name}.", sample.Name);
+            _contentService.MoveToRecycleBin(sample);
+            _logger.LogInformation("Project import: moved the sample project {Name} to the recycle bin.", sample.Name);
         }
 
         _keyValueService.SetValue(SamplesKey, "1");
