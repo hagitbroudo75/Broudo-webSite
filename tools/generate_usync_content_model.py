@@ -104,10 +104,11 @@ BLOCKS = {
     "TimelineItemBlock": [text("year", "Year"), text("text", "Text")],
     "PrinciplesBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), blocks("items", "Principles", ["PrincipleItemBlock"])],
     "PrincipleItemBlock": [text("heading", "Heading"), area("body", "Description")],
+    "HighlightsBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), blocks("items", "Columns", ["PrincipleItemBlock"])],
     "PageIntroBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), area("lead", "Intro")],
     "ReasonsBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), blocks("items", "Items", ["ReasonItemBlock"])],
     "ReasonItemBlock": [text("value", "Value"), text("title", "Heading"), area("text", "Explanation"), text("source", "Source")],
-    "TextMediaBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), area("body", "Text (one paragraph per line)"), area("chips", "Tags (one per line)"), image("image", "Image"), text("imageLabel", "Label when there is no image"), dropdown("background", "Background", ["limestone", "white"])],
+    "TextMediaBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), area("body", "Text (one paragraph per line)"), area("chips", "Tags (one per line)"), image("image", "Image"), text("imageLabel", "Label when there is no image"), dropdown("background", "Background", ["limestone", "white", "sand"]), dropdown("imagePosition", "Image side", ["right", "left"]), blocks("buttons", "Buttons", ["ButtonLinkBlock"])],
     "MarketProjectsBlock": [text("heading", "Heading (empty: Projects in + market name)"), text("linkLabel", "Link label"), url("link", "Link")],
     "ContactBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), text("formHeading", "Form heading"), area("topics", "Enquiry topics (one per line)"), area("privacyNote", "Privacy note"), area("successMessage", "Message after sending")],
     "NewsletterBlock": [text("heading", "Newsletter heading"), text("placeholder", "Email field placeholder"), text("submitLabel", "Button label"), area("successMessage", "Message after signing up")],
@@ -129,7 +130,7 @@ STANDARD_FIELDS = [
 ]
 
 PAGE_BLOCKS = {
-    "HomePage": ["HeroBlock", "StatsBlock", "FounderIntroBlock", "MarketsMapBlock", "FeaturedProjectsBlock", "DisciplinesBlock", "TextMediaBlock", "CallToActionBlock"],
+    "HomePage": ["HeroBlock", "TextMediaBlock", "HighlightsBlock", "StatsBlock", "FounderIntroBlock", "MarketsMapBlock", "FeaturedProjectsBlock", "DisciplinesBlock", "CallToActionBlock"],
     "AboutPage": ["StoryBlock", "TimelineBlock", "PrinciplesBlock", "StatsBlock", "TextMediaBlock", "CallToActionBlock"],
     "ProjectsPage": ["PageIntroBlock", "TextMediaBlock", "CallToActionBlock"],
     "MarketsPage": ["PageIntroBlock", "TextMediaBlock", "CallToActionBlock"],

@@ -1,11 +1,19 @@
-@* Text with chips next to a photo ("What we do here" on the market pages). *@
+@* Text (with optional tags and buttons) next to a photo. The photo can sit on either side; background limestone, white or sand. *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedElement>
 @{
     var chips = Model.Lines("chips");
+    var buttons = Model.Items("buttons");
+    var background = Model.Text("background") switch
+    {
+        "limestone" => "",
+        "sand" => " section--sand",
+        _ => " section--white",
+    };
+    var imageLeft = Model.Text("imagePosition") == "left";
 }
-<section class="section@(Model.Text("background") == "limestone" ? "" : " section--white")">
-    <div class="container split split--center">
-        <div class="stack" style="gap:22px">
+<section class="section@(background)">
+    <div class="container split split--center text-media@(imageLeft ? " text-media--image-left" : "")">
+        <div class="stack" style="gap:20px">
             @if (Model.Text("eyebrow") is { } eyebrow) { <span class="eyebrow">@eyebrow</span> }
             @if (Model.Text("heading") is { } heading) { <h2 class="h2">@heading</h2> }
             @BlockHelpers.Paragraphs(Model.Text("body"), "body")
@@ -13,7 +21,11 @@
             {
                 <div class="chips">@foreach (var chip in chips) { <span class="chip">@chip</span> }</div>
             }
+            @if (buttons.Count > 0)
+            {
+                <div class="btn-row" style="margin-top:8px">@await Html.PartialAsync("Partials/Blocks/_Buttons", new ButtonGroup(buttons))</div>
+            }
         </div>
-        @BlockHelpers.Photo(Model.Media("image"), "ph--light ratio-4-3", Model.Text("imageLabel"), Model.Text("heading"))
+        @BlockHelpers.Photo(Model.Media("image"), "ph--light ratio-5-4", Model.Text("imageLabel"), Model.Text("heading"))
     </div>
 </section>

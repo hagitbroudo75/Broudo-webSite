@@ -87,7 +87,8 @@ public class DefaultContentSeeder
             return;
         }
 
-        var newBlocks = blocksByCulture.Where(entry => page.AvailableCultures.Contains(entry.Key) && !HasValue(page, "contentBlocks", entry.Key)).ToList();
+        var newBlocks = blocksByCulture.Where(entry => page.AvailableCultures.Contains(entry.Key)
+            && (!HasValue(page, "contentBlocks", entry.Key) || IsRetiredLayout(page, alias, entry.Key))).ToList();
         if (newBlocks.Count == 0)
         {
             return;
@@ -104,6 +105,29 @@ public class DefaultContentSeeder
         };
         var result = await _contentEditingService.UpdateAndPublishAsync(page.Key, model, publish, UserKey);
         Log(result.Success, result.Status, $"page {alias} ({string.Join(", ", newBlocks.Select(entry => entry.Key))})");
+    }
+
+    /// <summary>
+    /// The home page of the first design (founder intro, markets map and the two disciplines, all three still there)
+    /// is replaced once by the current design's sections. A home page that was rebuilt in the backoffice is never touched.
+    /// </summary>
+    private bool IsRetiredLayout(IContent page, string alias, string culture)
+    {
+        if (alias != "HomePage" || page.GetValue("contentBlocks", culture)?.ToString() is not { Length: > 0 } value)
+        {
+            return false;
+        }
+
+        var retired = new[] { "FounderIntroBlock", "MarketsMapBlock", "DisciplinesBlock" }
+            .Select(type => _contentTypeService.Get(type)?.Key)
+            .ToList();
+        var isRetired = retired.All(key => key is { } typeKey && value.Contains(typeKey.ToString(), StringComparison.OrdinalIgnoreCase));
+        if (isRetired)
+        {
+            _logger.LogInformation("Default content: home page ({Culture}) still has the first design, replacing it with the current one.", culture);
+        }
+
+        return isRetired;
     }
 
     private static bool HasValue(IContent content, string alias, string culture)

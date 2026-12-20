@@ -12,9 +12,16 @@
 }
 @for (var i = 0; i < items.Count; i++)
 {
-    @await Html.PartialAsync("Partials/Blocks/" + items[i].ContentType.Alias, items[i])
     if (i == introIndex)
     {
+        @* A shorter intro here, so the projects show on the first screen *@
+        <div class="projects-intro">
+            @await Html.PartialAsync("Partials/Blocks/" + items[i].ContentType.Alias, items[i])
+        </div>
         @await Html.PartialAsync("Partials/Broudo/ProjectList", Model)
+    }
+    else
+    {
+        @await Html.PartialAsync("Partials/Blocks/" + items[i].ContentType.Alias, items[i])
     }
 }

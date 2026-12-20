@@ -2,6 +2,14 @@
 (function () {
   'use strict';
 
+  /* ---------- Header over the hero: dark once the page scrolls ---------- */
+  var overHeader = document.querySelector('.site-header--over');
+  if (overHeader) {
+    var onScroll = function () { overHeader.classList.toggle('is-scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   /* ---------- Mobile menu ---------- */
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.nav-toggle');
@@ -31,18 +39,35 @@
       });
       if (count) count.textContent = shown + (shown === 1 ? ' project' : ' projects');
       if (empty) empty.hidden = shown !== 0;
+      var active = ['market', 'type', 'status'].filter(function (key) { return state[key] !== 'All'; }).length;
+      if (activeLabel) activeLabel.textContent = active ? '(' + active + ')' : '';
     };
 
-    filterRoot.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-filter]');
-      if (!btn) return;
-      var key = btn.dataset.filter;
-      state[key] = btn.dataset.value;
-      filterRoot.querySelectorAll('[data-filter="' + key + '"]').forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    var activeLabel = filterRoot.querySelector('[data-filters-active]');
+    filterRoot.querySelectorAll('select[data-filter]').forEach(function (select) {
+      select.value = 'All'; // the browser may restore an old choice on Back
+      select.addEventListener('change', function () {
+        state[select.dataset.filter] = select.value;
+        apply();
       });
-      apply();
     });
+
+    // Phones: the filters fold behind one button
+    var filtersToggle = filterRoot.querySelector('[data-filters-toggle]');
+    if (filtersToggle) {
+      filtersToggle.addEventListener('click', function () {
+        var open = filterRoot.classList.toggle('is-open');
+        filtersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    // The filter bar sticks right under the sticky header, whose height changes with the screen
+    var siteHeader = document.querySelector('.site-header');
+    var setHeaderHeight = function () {
+      if (siteHeader) document.documentElement.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
+    };
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
 
     var viewBtns = document.querySelectorAll('[data-view]');
     var grid = document.querySelector('[data-grid]');

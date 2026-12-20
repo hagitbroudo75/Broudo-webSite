@@ -1,11 +1,16 @@
-@* The home page hero: background photo (or the placeholder label), eyebrow, large heading, intro and buttons. *@
+@* The home page hero: full photo with a dark gradient from the left, eyebrow, large heading, intro and buttons.
+   The site header lies over it (see _Layout: has-hero). *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedElement>
 @{
     var image = Model.Media("backgroundImage");
     var buttons = Model.Items("buttons");
 }
-<section class="hero" aria-label="Introduction" style="@(image is not null ? $"background-image:linear-gradient(rgba(14,27,44,.2),rgba(14,27,44,.75)),url('{image.Url()}')" : null)">
-    @if (image is null && Model.Text("photoLabel") is { } label)
+<section class="hero" aria-label="Introduction">
+    @if (image is not null)
+    {
+        <img class="hero__img" src="@image.Url()" alt="" fetchpriority="high">
+    }
+    else if (Model.Text("photoLabel") is { } label)
     {
         <span class="hero__label">@label</span>
     }

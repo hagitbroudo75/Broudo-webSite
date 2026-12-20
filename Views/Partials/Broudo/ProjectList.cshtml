@@ -1,4 +1,6 @@
-@* The projects page: filters by market / type / status, grid or map view (see main.js). Only filters with projects are shown. *@
+@* The projects page: one compact filter bar (market / type / status, project count, grid or map view; see main.js)
+   that stays under the header while scrolling, then the cards. Only markets with projects are offered.
+   On phones the filters fold behind a "Filters" button. *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     var projects = Model.Children().Where(page => page.ContentType.Alias == "ProjectPage").ToList();
@@ -6,37 +8,41 @@
         .Select(market => (Value: market.Key.ToString(), Label: market.Value<string>("shortName") is { Length: > 0 } shortName ? shortName.Split(',')[0] : market.Name)).ToList();
     var groups = new[]
     {
-        (Key: "market", Label: "MARKET", Aria: "Filter by market", Options: markets),
-        (Key: "type", Label: "TYPE", Aria: "Filter by type", Options: Site.ProjectTypes.ToList()),
-        (Key: "status", Label: "STATUS", Aria: "Filter by status", Options: Site.ProjectStatuses.ToList()),
+        (Key: "market", Label: "Market", Options: markets),
+        (Key: "type", Label: "Type", Options: Site.ProjectTypes.ToList()),
+        (Key: "status", Label: "Status", Options: Site.ProjectStatuses.ToList()),
     };
 }
-<section style="padding:0 var(--gutter)">
-    <div class="filters" data-filters>
-        @foreach (var group in groups)
-        {
-            <div class="filter-row" role="group" aria-label="@group.Aria">
-                <span class="filter-row__label">@group.Label</span>
-                <button type="button" class="pill" data-filter="@group.Key" data-value="All" aria-pressed="true">All</button>
-                @foreach (var (value, label) in group.Options)
-                {
-                    <button type="button" class="pill" data-filter="@group.Key" data-value="@value" aria-pressed="false">@label</button>
-                }
-                @if (group.Key == "status")
-                {
-                    <div class="view-toggle" role="group" aria-label="View">
-                        <button type="button" data-view="grid" aria-pressed="true">Grid</button>
-                        <button type="button" data-view="map" aria-pressed="false">Map</button>
-                    </div>
-                }
-            </div>
-        }
+<div class="filter-bar" data-filters>
+    <div class="filter-bar__inner">
+        <button type="button" class="filter-bar__toggle" data-filters-toggle aria-expanded="false" aria-controls="project-filters">
+            Filters <span data-filters-active></span>
+        </button>
+        <div class="filter-bar__fields" id="project-filters">
+            @foreach (var group in groups)
+            {
+                <label class="filter-select">
+                    <span class="filter-select__label">@group.Label</span>
+                    <select data-filter="@group.Key">
+                        <option value="All">All</option>
+                        @foreach (var (value, label) in group.Options)
+                        {
+                            <option value="@value">@label</option>
+                        }
+                    </select>
+                </label>
+            }
+        </div>
+        <span class="filter-bar__count" data-count aria-live="polite"></span>
+        <div class="view-toggle" role="group" aria-label="View">
+            <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+            <button type="button" data-view="map" aria-pressed="false">Map</button>
+        </div>
     </div>
-</section>
+</div>
 
-<section class="section" style="padding-top:40px">
+<section class="section" style="padding-top:20px">
     <div class="container stack" style="gap:28px">
-        <span class="muted" style="font-size:14px" data-count aria-live="polite"></span>
         <div class="card-grid" data-grid>
             @foreach (var project in projects)
             {

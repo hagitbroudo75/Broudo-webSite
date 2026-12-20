@@ -1,0 +1,19 @@
+@* "For buyers and investors": centered heading, then columns with a line above each. *@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedElement>
+@{
+    var items = Model.Items("items");
+}
+<section class="section highlights">
+    <div class="container stack" style="gap:56px">
+        <div class="highlights__head">
+            @if (Model.Text("eyebrow") is { } eyebrow) { <span class="eyebrow">@eyebrow</span> }
+            @if (Model.Text("heading") is { } heading) { <h2 class="h2">@heading</h2> }
+        </div>
+        <div class="highlights__grid">
+            @foreach (var item in items)
+            {
+                <div class="highlight"><h3 class="highlight__title">@item.Text("heading")</h3><p class="highlight__text">@item.Text("body")</p></div>
+            }
+        </div>
+    </div>
+</section>

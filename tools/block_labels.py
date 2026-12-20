@@ -15,6 +15,7 @@ BLOCK_LABELS = {
     "TimelineItemBlock": "{=year} · {=text}",
     "PrinciplesBlock": "Principles · {=heading}",
     "PrincipleItemBlock": "{=heading}",
+    "HighlightsBlock": "Columns · {=heading}",
     "PageIntroBlock": "Page intro · {=heading}",
     "ReasonsBlock": "Market reasons · {=heading}",
     "ReasonItemBlock": "{=value} · {=title}",

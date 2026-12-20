@@ -9,9 +9,9 @@ EN = "en-US"
 def btn(label, link, style):
     return {"type": "ButtonLinkBlock", "label": label, "link": link, "style": style}
 
-def cta(heading, subtitle="A 20-minute call with {founder} — no obligation."):
+def cta(heading, subtitle="Tell us what you are looking for and our team will get back to you personally."):
     return {"type": "CallToActionBlock", "heading": heading, "subtitle": subtitle,
-            "buttons": [btn("Schedule a call", "page:ContactPage", "navy"), btn("Send a message", "page:ContactPage#message", "outline")]}
+            "buttons": [btn("Inquire now", "page:ContactPage", "brass")]}
 
 def doc(name, ref=None, shared=None, culture=None):
     item = {"names": {EN: name}}
@@ -92,30 +92,28 @@ text_pages = [
 
 pages = {
     "HomePage": [
-        {"type": "HeroBlock", "eyebrow": "Real estate development · USA", "heading": "Homes built with care, in Atlanta and Florida.",
-         "intro": "New construction and renovation in two growing U.S. markets — led personally by [Founder Name], with transparent reporting at every stage.",
-         "photoLabel": "HERO PHOTO / SHORT VIDEO — LEAD PROJECT",
-         "buttons": [btn("Schedule a call", "page:ContactPage", "brass"), btn("View projects", "page:ProjectsPage", "outlineLight")]},
-        {"type": "StatsBlock", "items": [
-            {"type": "StatItemBlock", "value": "[00]", "label": "Completed projects"},
-            {"type": "StatItemBlock", "value": "[00]", "label": "Units delivered"},
-            {"type": "StatItemBlock", "value": "[$00M]", "label": "Total project value"},
-            {"type": "StatItemBlock", "value": "2", "label": "U.S. markets"},
+        {"type": "HeroBlock", "eyebrow": "High-end residential development", "heading": "Homes of lasting distinction.",
+         "intro": "We develop luxury residences across the United States, with uncompromising attention to design, craftsmanship and long-term value.",
+         "photoLabel": "HERO PHOTO — A FINISHED RESIDENCE AT DUSK",
+         "buttons": [btn("View our projects", "page:ProjectsPage", "brass"), btn("Talk to us", "page:ContactPage", "outlineLight")]},
+        {"type": "TextMediaBlock", "eyebrow": "Our promise", "heading": "Quality you can see. Integrity you can trust.",
+         "body": "Every Broudo Holdings residence is planned to be beautiful, livable and a sound long-term asset. We are closely involved in every decision, from the choice of land to the final finishes, so each home meets the standard we would set for our own families.",
+         "imageLabel": "INTERIOR PHOTO", "background": "limestone", "imagePosition": "right",
+         "buttons": [btn("About us", "page:AboutPage", "navy")]},
+        {"type": "TextMediaBlock", "eyebrow": "Our process", "heading": "From land to keys, with care at every step.",
+         "body": "We select each site carefully, work with leading architects and designers, and manage construction closely with trusted builders. The result is a home delivered on our word, with nothing left to chance.",
+         "imageLabel": "CONSTRUCTION OR DESIGN PHOTO", "background": "sand", "imagePosition": "left",
+         "buttons": [btn("How we work", "page:AboutPage", "navy")]},
+        {"type": "HighlightsBlock", "eyebrow": "For buyers and investors", "heading": "Built to live in. Built to hold value.", "items": [
+            {"type": "PrincipleItemBlock", "heading": "Prime locations", "body": "We build where demand is lasting: established neighborhoods and growing markets chosen after careful research."},
+            {"type": "PrincipleItemBlock", "heading": "Considered design", "body": "Timeless architecture, generous light and premium finishes that stay relevant long after move-in day."},
+            {"type": "PrincipleItemBlock", "heading": "Clear partnership", "body": "Direct communication and regular updates, so buyers and partners always know where their project stands."},
         ]},
-        {"type": "FounderIntroBlock", "eyebrow": "Meet the founder", "quote": "[A short first-person line on why I build — one sentence.]",
-         "body": "[Two or three sentences in the founder’s voice: background, what drew them to U.S. real estate, and how they work with investors and partners.]",
-         "linkLabel": "Read the full story", "link": "page:AboutPage"},
-        {"type": "MarketsMapBlock", "eyebrow": "Our markets", "heading": "Two markets, chosen for growth and demand.",
-         "linkLabel": "Explore the markets", "link": "page:MarketsPage", "mapLabel": "MAP OF THE UNITED STATES"},
-        {"type": "FeaturedProjectsBlock", "eyebrow": "Selected projects", "heading": "Recent work, from first sketch to handover.",
-         "projects": ["ref:a", "ref:b", "ref:c"], "linkLabel": "All projects", "link": "page:ProjectsPage"},
-        {"type": "DisciplinesBlock", "eyebrow": "What we do", "heading": "Two disciplines, one standard.", "items": [
-            {"type": "DisciplineItemBlock", "heading": "New construction", "mediaStyle": "photo", "imageLabel": "New construction photo",
-             "body": "Single-family homes built from the ground up on carefully selected lots — design, permits, construction and sale, managed end to end."},
-            {"type": "DisciplineItemBlock", "heading": "Renovation", "mediaStyle": "beforeAfter",
-             "body": "Existing homes acquired, fully renovated and brought back to market — documented with before-and-after photography from the same angle."},
-        ]},
-        cta("Let’s talk about what you’re looking for."),
+        {"type": "FeaturedProjectsBlock", "eyebrow": "Portfolio", "heading": "Our projects",
+         "linkLabel": "View all projects", "link": "page:ProjectsPage"},
+        {"type": "CallToActionBlock", "heading": "Let’s talk about your next home or investment.",
+         "subtitle": "Tell us what you are looking for and our team will get back to you personally.",
+         "buttons": [btn("Inquire now", "page:ContactPage", "brass")]},
     ],
     "AboutPage": [
         {"type": "StoryBlock", "eyebrow": "About", "heading": "One name on the door. A full team behind it.",

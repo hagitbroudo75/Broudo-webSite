@@ -60,16 +60,16 @@ public static class Site
 
     public static string ProjectStatus(string? value) => value switch
     {
-        "planning" => "Planning",
+        "planning" => "Coming soon",
         "completed" => "Completed",
         "sold" => "Sold",
         "forSale" => "For sale",
-        _ => "In progress",
+        _ => "Under construction",
     };
 
     public static readonly (string Value, string Label)[] ProjectTypes = [("newConstruction", "New construction"), ("renovation", "Renovation")];
 
-    public static readonly (string Value, string Label)[] ProjectStatuses = [("planning", "Planning"), ("inProgress", "In progress"), ("completed", "Completed"), ("sold", "Sold"), ("forSale", "For sale")];
+    public static readonly (string Value, string Label)[] ProjectStatuses = [("planning", "Coming soon"), ("inProgress", "Under construction"), ("completed", "Completed"), ("sold", "Sold"), ("forSale", "For sale")];
 
     /// <summary>"2,400 sq ft · 4 bd · 3.5 ba · 2025": the facts line of a project card.</summary>
     public static string CardFacts(this IPublishedContent project)
@@ -96,6 +96,28 @@ public static class Site
         }
 
         return string.Join(" · ", parts);
+    }
+
+    /// <summary>"4 Beds", "3.5 Baths", "2,400 sq ft": the facts row of a project card.</summary>
+    public static List<string> CardFactParts(this IPublishedContent project)
+    {
+        var parts = new List<string>();
+        if (project.Value<int?>("bedrooms") is > 0 and var bedrooms)
+        {
+            parts.Add(bedrooms + (bedrooms == 1 ? " Bed" : " Beds"));
+        }
+
+        if (project.Value<decimal?>("bathrooms") is > 0 and var bathrooms)
+        {
+            parts.Add(bathrooms.ToString("0.#", CultureInfo.InvariantCulture) + (bathrooms == 1 ? " Bath" : " Baths"));
+        }
+
+        if (project.Value<int?>("livingArea") is > 0 and var area)
+        {
+            parts.Add(area.ToString("N0", CultureInfo.InvariantCulture) + " sq ft");
+        }
+
+        return parts;
     }
 
     public static string MonthYear(DateTime? date) => date is { } value && value > DateTime.MinValue
