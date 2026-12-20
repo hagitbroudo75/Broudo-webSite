@@ -62,22 +62,6 @@ UPDATES = [
     {"type": "ProjectUpdateBlock", "title": "Finishes and handover", "text": "[Short update — one or two sentences.]"},
 ]
 
-def project(ref, market_ref, location, ptype, status, results=False):
-    shared = {"projectType": ptype, "projectStatus": status, "market": "ref:" + market_ref, "locationLabel": location}
-    culture = {"neighborhood": "[Neighborhood]", "summary": "[Project summary, up to two lines.]", "body": BODY, "updates": UPDATES}
-    if results:
-        culture.update({"showResults": True, "resultValue": "[+00%]", "resultNote": "[Value before vs. after — shown only when enabled]"})
-    return doc(f"[Project name {ref.upper()}]", ref, shared, culture)
-
-projects = [
-    project("a", "atlanta", "Atlanta, GA", "newConstruction", "completed"),
-    project("b", "atlanta", "Atlanta, GA", "renovation", "sold", results=True),
-    project("c", "florida", "[City], FL", "newConstruction", "inProgress"),
-    project("d", "atlanta", "Atlanta, GA", "renovation", "forSale"),
-    project("e", "florida", "[City], FL", "newConstruction", "planning"),
-    project("f", "florida", "[City], FL", "renovation", "completed"),
-]
-
 def text_page(name, lead):
     return doc(name, shared={"hideFromNavigation": True, "noIndex": False}, culture={"contentBlocks": [
         {"type": "PageIntroBlock", "eyebrow": "Legal", "heading": name, "lead": lead},
@@ -150,7 +134,6 @@ content = {
     "settings": settings,
     "children": [
         {"parent": "MarketsPage", "type": "MarketPage", "items": markets},
-        {"parent": "ProjectsPage", "type": "ProjectPage", "items": projects},
         {"parent": "HomePage", "type": "TextPage", "items": text_pages},
     ],
     "pages": {alias: {EN: blocks} for alias, blocks in pages.items()},

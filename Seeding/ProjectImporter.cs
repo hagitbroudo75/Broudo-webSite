@@ -18,13 +18,12 @@ namespace BroudoHoldings.Seeding;
 /// from the shared Excel (Seeding/Projects/projects.json and its images) into Umbraco: creates or updates a project
 /// page per row (matched by name) and uploads its images to Media/Projects/&lt;name&gt;. A project is changed only when
 /// its row or images changed since the last import, so edits in the backoffice stay until the Excel changes.
-/// Also moves the prototype's sample projects ("[Project name …]") to the recycle bin, once.
+/// Also moves the prototype's sample projects ("[Project name …]") to the recycle bin, at every start.
 /// </summary>
 public class ProjectImporter : INotificationAsyncHandler<UmbracoApplicationStartedNotification>
 {
     private const string Folder = "Seeding/Projects";
     private const string HashKey = "Broudo.ProjectImport.";
-    private const string SamplesKey = "Broudo.ProjectImport.SamplesRemoved";
 
     private readonly IHostEnvironment _environment;
     private readonly IConfiguration _configuration;
@@ -260,18 +259,18 @@ public class ProjectImporter : INotificationAsyncHandler<UmbracoApplicationStart
 
     private void RemoveSamples(IContent projectsPage)
     {
-        if (_keyValueService.GetValue(SamplesKey) is not null)
-        {
-            return;
-        }
-
         foreach (var sample in Children(projectsPage.Id).Where(item => item.Name?.StartsWith("[Project name") == true).ToList())
         {
-            _contentService.MoveToRecycleBin(sample);
-            _logger.LogInformation("Project import: moved the sample project {Name} to the recycle bin.", sample.Name);
+            var result = _contentService.MoveToRecycleBin(sample);
+            if (result.Success)
+            {
+                _logger.LogInformation("Project import: moved the sample project {Name} to the recycle bin.", sample.Name);
+            }
+            else
+            {
+                _logger.LogWarning("Project import: could not move the sample project {Name} to the recycle bin ({Result}).", sample.Name, result.Result);
+            }
         }
-
-        _keyValueService.SetValue(SamplesKey, "1");
     }
 
     private IEnumerable<IContent> Children(int parentId)
