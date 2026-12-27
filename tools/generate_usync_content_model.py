@@ -95,7 +95,7 @@ BLOCKS = {
     "StatItemBlock": [text("value", "Value"), text("label", "Label")],
     "FounderIntroBlock": [text("eyebrow", "Eyebrow"), area("quote", "Quote"), area("body", "Text"), image("portrait", "Portrait (empty: from Site Settings)"), text("linkLabel", "Link label"), url("link", "Link")],
     "MarketsMapBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), text("linkLabel", "Link label"), url("link", "Link"), image("mapImage", "Map image"), text("mapLabel", "Label when there is no map")],
-    "FeaturedProjectsBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), field("projects", "Projects (empty: the first three)", "contentPickerMultiple"), text("linkLabel", "Link label"), url("link", "Link")],
+    "FeaturedProjectsBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), field("projects", "Projects (up to three; empty: the first three)", "contentPickerMultiple", options={"max": 3, "types": ["ProjectPage"]}), text("linkLabel", "Link label"), url("link", "Link")],
     "DisciplinesBlock": [text("eyebrow", "Eyebrow"), text("heading", "Heading"), blocks("items", "Disciplines", ["DisciplineItemBlock"])],
     "DisciplineItemBlock": [text("heading", "Heading"), area("body", "Description"), dropdown("mediaStyle", "Display (photo: one image, beforeAfter: before/after)", ["photo", "beforeAfter"]), image("image", "Image"), text("imageLabel", "Label when there is no image"), image("beforeImage", "Before image"), image("afterImage", "After image")],
     "CallToActionBlock": [text("heading", "Heading"), text("subtitle", "Subtitle ({founder} = founder name)"), blocks("buttons", "Buttons", ["ButtonLinkBlock"])],
@@ -246,7 +246,12 @@ def ensure_data_types():
         elif editor == "contentPicker":
             item["dataTypeKey"] = DATA_TYPES_BY_EDITOR[editor_alias]["key"]
         elif editor == "contentPickerMultiple":
-            item["dataTypeKey"] = create_data_type(name, editor_alias, "Umb.PropertyEditorUi.MultiDocumentPicker", {"minNumber": 0, "maxNumber": 0})
+            options = item["options"] or {}
+            config = {"minNumber": 0, "maxNumber": options.get("max", 0)}
+            if options.get("types"):
+                # Only these document types can be picked
+                config["filter"] = ",".join(key_for("contenttype:" + alias) for alias in options["types"])
+            item["dataTypeKey"] = create_data_type(name, editor_alias, "Umb.PropertyEditorUi.MultiDocumentPicker", config)
         elif editor == "multiImage":
             item["dataTypeKey"] = create_data_type(name, editor_alias, "Umb.PropertyEditorUi.MediaPicker", {"multiple": True, "validationLimit": {"min": 0}})
         elif editor == "blockList":

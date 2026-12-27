@@ -1,7 +1,7 @@
-@* The chosen projects, or the first three projects when none are chosen. The link is a button next to the heading. *@
+@* Up to three chosen projects, or the first three projects when none are chosen. The link is a button next to the heading. *@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedElement>
 @{
-    var projects = Model.Value<IEnumerable<IPublishedContent>>("projects")?.ToList() is { Count: > 0 } chosen ? chosen : Umbraco.Projects().Take(3).ToList();
+    var projects = Model.Value<IEnumerable<IPublishedContent>>("projects")?.Take(3).ToList() is { Count: > 0 } chosen ? chosen : Umbraco.Projects().Take(3).ToList();
     var link = Model.FirstLink("link");
     var linkLabel = Model.Text("linkLabel") ?? link?.Name;
 }
