@@ -81,7 +81,7 @@
 <body class="@(hasHero ? "has-hero" : null)">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header@(hasHero ? " site-header--over" : "")">
-    <a href="@(home?.Url() ?? "/")" class="wordmark" aria-label="Broudo Holdings — home">BROUDO <span>HOLDINGS</span></a>
+    <a href="@(home?.Url() ?? "/")" class="wordmark" aria-label="Broudo Homes, a Broudo Holdings company — home"><span class="wordmark__name">BROUDO <span>HOMES</span></span><span class="wordmark__sub">A Broudo Holdings company</span></a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
         <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22"/></svg>
     </button>
@@ -102,12 +102,6 @@
                 }
             </span>
         }
-        @if (phone != "")
-        {
-            <a href="@phoneHref" class="header-phone">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>@phone
-            </a>
-        }
         <a href="@contactUrl" class="btn btn--brass btn--sm">Inquire</a>
     </div>
 </header>
@@ -120,7 +114,7 @@
     <div class="site-footer__inner">
         <div class="site-footer__top">
             <div class="site-footer__brand">
-                <span class="wordmark wordmark--sm">BROUDO <span>HOLDINGS</span></span>
+                <span class="wordmark wordmark--sm"><span class="wordmark__name">BROUDO <span>HOMES</span></span><span class="wordmark__sub">A Broudo Holdings company</span></span>
                 <p class="site-footer__tagline">@(settings?.Value<string>("footerTagline") ?? "High-end residential development in the United States.")</p>
             </div>
             <nav class="site-footer__col" aria-label="Footer">

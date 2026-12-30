@@ -137,11 +137,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
 
 /* ---------- Header ---------- */
 .wordmark {
+  display: inline-flex; flex-direction: column; gap: 7px;
   font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: 0.18em; line-height: 1;
   color: var(--limestone); text-decoration: none; white-space: nowrap;
 }
 .wordmark:hover { color: var(--limestone); }
-.wordmark span { font-weight: 500; color: var(--brass); }
+.wordmark__name span { font-weight: 500; color: var(--brass); }
+/* "A Broudo Holdings company", under the name */
+.wordmark__sub {
+  font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--limestone); opacity: 0.75;
+}
 .wordmark--sm { font-size: 24px; }
 .site-header {
   background: var(--navy); color: var(--limestone);
@@ -161,8 +167,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
 .site-nav a:hover { color: var(--brass); }
 .site-nav a[aria-current="page"] { color: var(--brass); border-bottom-color: var(--brass); }
 .header-actions { display: flex; align-items: center; gap: 24px; }
-.header-phone { display: flex; align-items: center; gap: 8px; color: var(--limestone); text-decoration: none; font-size: 14px; white-space: nowrap; }
-.header-phone:hover { color: var(--brass); }
 .lang { font-size: 13px; letter-spacing: 0.08em; color: var(--mist); }
 .lang a { color: var(--mist); text-decoration: none; padding: 12px 4px; }
 .lang a[aria-current="true"] { color: var(--brass); }
@@ -171,10 +175,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
   color: var(--limestone); width: 48px; height: 48px; cursor: pointer;
   align-items: center; justify-content: center;
 }
-@media (max-width: 1100px) {
-  .header-phone { display: none; }
-}
-
 @media (max-width: 900px) {
   .nav-toggle { display: inline-flex; }
   .site-nav, .header-actions { display: none; width: 100%; margin-left: 0; }
@@ -542,7 +542,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
 
 /* Phone: smaller wordmark so the menu button stays on the same line; shorter hero */
 @media (max-width: 700px) {
-  .wordmark { font-size: 19px; letter-spacing: 0.14em; }
+  .wordmark { font-size: 19px; letter-spacing: 0.14em; gap: 5px; }
+  .wordmark__sub { font-size: 7px; letter-spacing: 0.26em; }
   .site-header--over { padding-top: 18px; padding-bottom: 18px; }
   .hero { min-height: 640px; padding-top: 140px; padding-bottom: 72px; }
 }
